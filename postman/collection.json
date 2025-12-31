@@ -1,0 +1,59 @@
+{
+  "info": {
+    "name": "Token Analytics Backend",
+    "_postman_id": "00000000-0000-0000-0000-000000000000",
+    "description": "Postman collection for Token Insight and HyperLiquid PnL APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Token Insight - Chainlink",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vs_currency\": \"usd\",\n  \"history_days\": 30\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/token/chainlink/insight",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "token", "chainlink", "insight"]
+        }
+      }
+    },
+    {
+      "name": "HyperLiquid Wallet PnL",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/hyperliquid/{{wallet}}/pnl?start=2025-08-01&end=2025-08-03",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "hyperliquid", "{{wallet}}", "pnl"],
+          "query": [
+            {
+              "key": "start",
+              "value": "2025-08-01"
+            },
+            {
+              "key": "end",
+              "value": "2025-08-03"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
+
+
